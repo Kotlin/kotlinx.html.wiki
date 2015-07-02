@@ -1,6 +1,4 @@
-### Welcome to the kotlinx.html wiki!
-
-kotlinx.html is a library for building HTML pages for the [Kotlin language](http://kotlinlang.org). You can use it on both server and client side. Also it provides way to build HTML pages to a stream and to a DOM tree. 
+# Gettings started with kotlinx.html
 
 There are three bundles available: 
 - zip with two JVM jars
