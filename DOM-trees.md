@@ -16,6 +16,17 @@ val myDiv = document.create.div {
 ```
 Please note that the code above will produce element instance and no elements will be added to the document. The other notice that it returns type HTMLElement (not HTMLDivElement). If we use it with browser we can import another package `kotlinx.html.js` instead of `kotlinx.dom.*` so we will get `myDiv: HTMLDivElement` that is much better for further manipulations.
 
+If we want to create and then append tree to the document we can use `append` function on the node to be parent of created tree:
 
+```kotlin
+fun appendTab(containerDiv: HTMLDivElement) {
+    containerDiv.append.div {
+        p { +"tab" }
+        div {
+            //...
+        }
+    }
+}
+```
 
 
