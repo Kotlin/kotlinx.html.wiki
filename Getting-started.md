@@ -8,6 +8,21 @@ There are three bundles available:
 you can grab them from the [releases](https://github.com/kotlinx/kotlinx.html/releases) tab and include it in your project. Use first
 for server-side and second for client-side
 
+# Imports
+
+For JVM you better to import
+```kotlin
+import kotlinx.html.*
+import kotlinx.html.dom.*
+```
+
+For JS target 
+```kotlin
+import kotlinx.html.*
+import kotlinx.html.dom.*
+import kotlinx.html.js.*
+```
+
 # Maven
 
 To get it working with [maven](https://maven.apache.org/) you need to add custom [repository](https://maven.apache.org/pom.html#Repositories)
