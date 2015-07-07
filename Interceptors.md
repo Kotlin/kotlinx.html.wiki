@@ -7,16 +7,14 @@ Below is an example that filters HTML that way so all div will be omited but con
 
 ```kotlin
 println(document {
-    appendChild(
-        createTree().filter { if (it.name == "div") SKIP else PASS  }.html {
-            body {
-                div {
-                    a { +"link1" }
-                }
-                a { +"link2" }
+    append.filter { if (it.tagName == "div") SKIP else PASS  }.html {
+        body {
+            div {
+                a { +"link1" }
             }
+            a { +"link2" }
         }
-    )
+    }
 }.serialize())
 ```
 
