@@ -10,4 +10,4 @@ div {
 }
 ```
 
-> :red_circle: **Notice** In library for browser target you can import and use such kind handlers even in streaming mode but you shouldn't because it will not work: there is no way to dump lambdas to the text for now
+> :red_circle: **Notice** In library for browser target it is possible import and use such kind handlers even in streaming mode but you shouldn't because it will not work: there is no way to dump lambdas to the text for now
