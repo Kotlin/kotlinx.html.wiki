@@ -32,4 +32,7 @@ document.create.inject(bean, listOf(
 }
 ```
 
+> :warning: If there are multiple occurrences found then it will be injected multiple times. Generally this means that the last one will survive
+
+> :red_circle: Beware injector may inject anything to any field of any type so it breaks type safety so use with attention 
 
