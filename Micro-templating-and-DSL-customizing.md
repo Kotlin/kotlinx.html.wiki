@@ -111,7 +111,7 @@ class CUSTOM(consumer: TagConsumer<*>) :
 For example we know that it is applicable to `<div>` only so let's declare it
 
 ```kotlin
-fun DIV.CUSTOM(block: CUSTOM.() -> Unit = {}) {
+fun DIV.custom(block: CUSTOM.() -> Unit = {}) {
     CUSTOM(consumer).visit(block)
 }
 ```
