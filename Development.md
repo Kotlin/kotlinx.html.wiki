@@ -9,5 +9,13 @@ You have to install shared module before build other dependant submodules. Don't
 You can build all by maven by command line
 
 ```bash
-mvn clean package
+./mvnw clean package
 ```
+
+# If something is missing
+
+If some tag or attribute is missing then 
+- look at `generate/src/main/resources/html_5.xsd` 
+- modify it accordingly 
+- in module *generate* run `kotlinx.html.generate.MainKt`
+- run tests via `./mvnw clean test`
