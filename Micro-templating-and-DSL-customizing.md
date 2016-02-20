@@ -1,6 +1,6 @@
 # Customizing DSL
 
-It is very likely that you page may have repeated parts, for example "components" or containers that is typical for your application and you don't want to copy-past it. The most beginning solution is to extract such things to functions.
+It is very likely that your page may have repeated parts, for example "components" or containers that is typical for your application and you don't want to copy-past it. The most beginning solution is to extract such things to functions.
 
 For example, consider example with Twitter Bootstrap with [dropdowns](http://getbootstrap.com/components/#dropdowns):
 
@@ -92,4 +92,55 @@ createHTML().ul {
     }
 ```
 
-It looks much more clear and it is easier to understand and modify
+It looks much more clear and it is easier to understand and modify.
+
+## Introduce custom tag
+
+There are cases when you need something missing then there are two options: file bug and wait or write your own.
+
+First of all we have to define a tag type
+
+```kotlin
+class CUSTOM(consumer: TagConsumer<*>) : 
+        HTMLTag("custom", consumer, emptyMap(), 
+                inlineTag = true, 
+                emptyTag = false), HtmlInlineTag {
+}
+```
+
+For example we know that it is applicable to `<div>` only so let's declare it
+
+```kotlin
+fun DIV.CUSTOM(block: CUSTOM.() -> Unit = {}) {
+    CUSTOM(consumer).visit(block)
+}
+```
+
+If you want it to be available on the root (like this: `appendHTML().custom { }`) you have to declare it on `TagConsumer`:
+
+```kotlin
+fun <T> TagConsumer<T>.custom(block: CUSTOM.() -> Unit = {}): T {
+    return CUSTOM(this).visitAndFinalize(this, block)
+}
+```
+
+So now let's see how it works
+```kotlin
+// inside div
+buildString {
+    appendHTML(false).div {
+        custom {
+            span { +"content" }
+        }
+    }
+}
+
+// on the root
+buildString {
+    appendHTML(false).custom {
+        span {
+            +"content"
+        }
+    }
+}
+```
