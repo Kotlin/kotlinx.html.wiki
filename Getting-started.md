@@ -25,13 +25,13 @@ import kotlinx.html.js.*
 
 # Maven
 
-To get it working with [maven](https://maven.apache.org/) you need to add custom [repository](https://maven.apache.org/pom.html#Repositories)
+To get it working with [maven](https://maven.apache.org/) you need to add [JCenter repository](https://bintray.com/bintray/jcenter)
 
 ```xml
         <repository>
-            <id>bintray-kotlinx</id>
-            <name>bintray</name>
-            <url>http://dl.bintray.com/kotlinx/kotlinx</url>
+            <id>jcenter</id>
+            <name>jcenter</name>
+            <url>https://jcenter.bintray.com</url>
         </repository>
 ```
 
@@ -58,7 +58,7 @@ For client-side (JavaScript) you need this one:
 If you are building web application with [war plugin](https://maven.apache.org/plugins/maven-war-plugin/) you can use [overlays](https://maven.apache.org/plugins/maven-war-plugin/overlays.html) to pack JavaScripts from webjar like this:
 
 ```xml
-			<plugin>
+		<plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
                 <version>2.6</version>
@@ -94,20 +94,21 @@ If you are building web application with [war plugin](https://maven.apache.org/p
 
 # Gradle
 
-You have to add the [repository and dependencies](https://docs.gradle.org/2.4/userguide/artifact_dependencies_tutorial.html)
+You have to add the [repository and dependencies](https://docs.gradle.org/3.0/userguide/artifact_dependencies_tutorial.html)
 
 ```groovy
 repositories {
-    maven {
-        url "http://dl.bintray.com/kotlinx/kotlinx" 
-    }
+    jcenter()
 }
 
 dependencies {
+    //Fill this in with the version of kotlinx in use in your project
+    def kotlinx_html_version = "your_version_here"
+
     // include for server side
-	compile "org.jetbrains.kotlinx:kotlinx.html.jvm:${kotlinx.html.version}"
+	compile "org.jetbrains.kotlinx:kotlinx.html.jvm:${kotlinx_html_version}"
 	
 	// include for client-side
-	compileClient "org.jetbrains.kotlinx:kotlinx.html.js:${kotlinx.html.version}"
+	compileClient "org.jetbrains.kotlinx:kotlinx.html.js:${kotlinx_html_version}"
 }
 ```
