@@ -40,7 +40,7 @@ For server-side development you can add the following dependency:
 ```xml
         <dependency>
             <groupId>org.jetbrains.kotlinx</groupId>
-            <artifactId>kotlinx.html.jvm</artifactId>
+            <artifactId>kotlinx-html-jvm</artifactId>
             <version>${kotlinx.html.version}</version>
         </dependency>
 ```
@@ -50,7 +50,7 @@ For client-side (JavaScript) you need this one:
 ```xml
         <dependency>
             <groupId>org.jetbrains.kotlinx</groupId>
-            <artifactId>kotlinx.html.js</artifactId>
+            <artifactId>kotlinx-html-js</artifactId>
             <version>${kotlinx.html.version}</version>
         </dependency>
 ```
@@ -82,7 +82,7 @@ If you are building web application with [war plugin](https://maven.apache.org/p
                         </overlay>
                         <overlay>
                             <groupId>org.jetbrains.kotlinx</groupId>
-                            <artifactId>kotlinx.html.assembly</artifactId>
+                            <artifactId>kotlinx-html-assembly</artifactId>
                             <classifier>webjar</classifier>
                             <type>jar</type>
                             <targetPath>js/</targetPath>
@@ -106,9 +106,11 @@ dependencies {
     def kotlinx_html_version = "your_version_here"
 
     // include for server side
-	compile "org.jetbrains.kotlinx:kotlinx.html.jvm:${kotlinx_html_version}"
+	compile "org.jetbrains.kotlinx:kotlinx-html-jvm:${kotlinx_html_version}"
 	
 	// include for client-side
-	compileClient "org.jetbrains.kotlinx:kotlinx.html.js:${kotlinx_html_version}"
+	compile "org.jetbrains.kotlinx:kotlinx-html-js:${kotlinx_html_version}"
+
+        // note: most likely you don't need to include them both
 }
 ```
