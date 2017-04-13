@@ -29,7 +29,7 @@ val text = createHTML().div {
 As `StringBuilder` is Appendable too you can use appendHTML inside StringBuilder lambda:
 
 ```kotlin
-val text = StringBuilder {
+val text = buildString {
     appendln("<!DOCTYPE html>")
     appendHTML().html {
         body {
