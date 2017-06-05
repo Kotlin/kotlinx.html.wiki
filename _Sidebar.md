@@ -6,6 +6,7 @@
 - [Streaming](Streaming)
 - [CSS classes](Elements-CSS-classes)
 - [Events](Events)
+- [Style and script tags](Style-and-script-tags)
 
 ### [Templating and customization](Micro-templating-and-DSL-customizing)
 ### [Interceptors, filtering and transformation](Interceptors)
