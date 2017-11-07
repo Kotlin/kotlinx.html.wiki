@@ -98,3 +98,11 @@ dependencies {
         // note: most likely you don't need to include them both
 }
 ```
+
+# NPM
+
+```
+npm install kotlinx-html
+```
+
+see https://www.npmjs.com/package/kotlinx-html
