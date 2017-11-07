@@ -1,11 +1,9 @@
 # Gettings started with kotlinx.html
 
-There are three bundles available: 
-- zip with two JVM jars
-- jar with JavaScripts and meta-data (required for Kotlin compiler)
-- webjar with JavaScripts (without meta-data)
-
-you can grab them from the [releases](https://github.com/kotlinx/kotlinx.html/releases) tab and include it in your project. Use first for server-side and second for client-side.
+- [Maven](#maven)
+- [Gradle](#gradle)
+- [NPM](#npm)
+- [Bintray](#bintray)
 
 # Maven
 
@@ -106,3 +104,11 @@ npm install kotlinx-html
 ```
 
 see https://www.npmjs.com/package/kotlinx-html
+
+# Bintray
+
+You can always download jars directly from bintray:
+
+[![bintray](https://api.bintray.com/packages/kotlin/kotlinx.html/kotlinx.html/images/download.svg)](https://bintray.com/kotlin/kotlinx.html/kotlinx.html/_latestVersion)
+
+see Downloads section or discover artifacts in "Files" tab.
