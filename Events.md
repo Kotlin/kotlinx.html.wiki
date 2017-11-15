@@ -10,4 +10,4 @@ div {
 }
 ```
 
-> :red_circle: **Notice** that there are both `var onClick: String` and `var onClickFunction: () -> dynamic` in JS. The first one is a string property and works both on server side and client side. The second one property is only available in JS and provides way to set lambda handler directly. There is no way to serialize lambda to string on server side.
+> :red_circle: **Notice** that there are both `var onClick: String` and `var onClickFunction: (Event) -> dynamic` in JS. The first one is a string property and works both on server side and client side. The second one property is only available in JS and provides way to set lambda handler directly. There is no way to serialize lambda to string on server side.
