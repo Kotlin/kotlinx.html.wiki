@@ -4,10 +4,10 @@ Many html elements have a set of events that could be handled. To handle an even
 
 ```kotlin
 div {
-    onclickFunction = { event ->
+    onClickFunction = { event ->
         window.alert("Kotlin!")
     }
 }
 ```
 
-> :red_circle: **Notice** In library for browser target it is possible import and use such kind handlers even in streaming mode but you shouldn't because it will not work: there is no way to dump lambdas to the text for now
+> :red_circle: **Notice** that there are both `var onClick: String` and `var onClickFunction: () -> dynamic` in JS. The first one is a string property and works both on server side and client side. The second one property is only available in JS and provides way to set lambda handler directly. There is no way to serialize lambda to string on server side.
