@@ -4,7 +4,7 @@ Many html elements have a set of events that could be handled. To handle an even
 
 ```kotlin
 div {
-    onclick = { event ->
+    onclickFunction = { event ->
         window.alert("Kotlin!")
     }
 }
