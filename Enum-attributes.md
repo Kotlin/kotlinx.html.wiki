@@ -11,7 +11,7 @@ form(method = FormMethod.post) {
 However there are sort of attributes that could have both custom and predefined values. A typical example is `target` attribute of `<A>` tag. In such cases builder function parameter has type `String` and there are constants declared
 
 ```kotlin
-a(target = "myCustomValue) { + "..." }
+a(target = "myCustomValue") { + "..." }
 
 a(target = ATarget.blank) { + "...." } 
 ```
