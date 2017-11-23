@@ -21,7 +21,8 @@ a(target = ATarget.blank) { + "...." }
 Sometimes an attribute denotes a tag type. For example input field could looks like `input(type = InputType.text, name = "myField")`. Unfortunately this may look boring if there are a lot of input fields in a form. Consider:
 
 ```kotlin
-form(action = "/form", encType = FormEncType.multipartFormData, method = FormMethod.post) {
+form(action = "/form", encType = FormEncType.multipartFormData, 
+                       method = FormMethod.post) {
     input(type = InputType.text, name = "field1")
     input(type = InputType.text, name = "field2")
     input(type = InputType.checkBox, name = "field3")
@@ -34,7 +35,8 @@ form(action = "/form", encType = FormEncType.multipartFormData, method = FormMet
 The reason why it is so boring is that it is difficult to read what input fields do we have. To get rid of this there are shortcuts generated so we can rewrite the example above as follows:
 
 ```
-form(action = "/form", encType = FormEncType.multipartFormData, method = FormMethod.post) {
+form(action = "/form", encType = FormEncType.multipartFormData, 
+                       method = FormMethod.post) {
     textInput(name = "field1")
     textInput(name = "field2")
     checkBoxInput(name = "field3")
