@@ -1,6 +1,6 @@
 # Customizing DSL
 
-It is very likely that your page may have repeated parts, for example "components" or containers that is typical for your application and you don't want to copy-past it. The most beginning solution is to extract such things to functions.
+It is very likely that your page may have repeated parts, for example "components" or containers that is typical for your application and you don't want to copy-paste it. The most beginning solution is to extract such things to functions.
 
 For example, consider example with Twitter Bootstrap with [dropdowns](http://getbootstrap.com/components/#dropdowns):
 
