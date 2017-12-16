@@ -1,8 +1,8 @@
 # Customizing DSL
 
-It is very likely that your page may have repeated parts, for example "components" or containers that is typical for your application and you don't want to copy-paste it. The most beginning solution is to extract such things to functions.
+It is very likely that your page may have repeated parts, for example, "components" or containers that are typical for your application and that you don't want to "copy-paste". The first solution is to extract them to functions.
 
-For example, consider example with Twitter Bootstrap with [dropdowns](http://getbootstrap.com/components/#dropdowns):
+For example, consider this code with Twitter Bootstrap with [dropdowns](http://getbootstrap.com/components/#dropdowns):
 
 ```kotlin
 li {
@@ -34,9 +34,9 @@ li {
 }
 ```
 
-Looks not so simple as should be, isn't it? To get it look better we can introduce some [extension functions](http://kotlinlang.org/docs/reference/extensions.html) to extend DSL
+Doesn't look as simple as it should be, does it? To get it look better we can introduce some [extension functions](http://kotlinlang.org/docs/reference/extensions.html) to extend DSL
 
-Let's introduce top level function `dropdown` like this:
+Let's introduce a top level function `dropdown` like this:
 
 ```kotlin
 fun UL.dropdown(block : LI.() -> Unit) {
@@ -46,9 +46,9 @@ fun UL.dropdown(block : LI.() -> Unit) {
 }
 ```
 
-As you can see the function `dropdown` can be called on `<UL>` and consumes lambda with `this` of type `LI`. So content inside this lambda will be executed inside `<LI>`. Inside we construct li with class `dropdown` and call lambda inside it.
+As you can see, the function `dropdown` can be called on `<UL>` and consumes a lambda with `this` of type `LI`. So the content inside this lambda will be executed inside `<LI>`. Inside we construct li with class `dropdown` and call the lambda inside it.
 
-We introduce more extension functions to be able to shortcut even more code
+We can introduce more extension functions to be able to shortcut even more code
 ```kotlin
 fun LI.dropdownToggle(block : A.() -> Unit) {
     a("#", null, "dropdown-toggle") {
@@ -74,7 +74,7 @@ fun UL.dropdownHeader(text : String) : Unit = li { classes = setOf("dropdown-hea
 fun UL.divider() : Unit = li { classes = setOf("divider")}
 ```
 
-After that we can create dropdowns easier
+After that, we can create dropdowns easier
 
 ```kotlin
 createHTML().ul {
@@ -92,13 +92,13 @@ createHTML().ul {
     }
 ```
 
-It looks much more clear and it is easier to understand and modify.
+It looks much clearer and it is easier to understand and modify.
 
 ## Introduce custom tag
 
-There are cases when you need something missing then there are two options: file bug and wait or write your own.
+There are cases when you need something missing in which case, you have two options: file a bug report and wait or write the code yourself.
 
-First of all we have to define a tag type
+First of all, we have to define a tag type
 
 ```kotlin
 class CUSTOM(consumer: TagConsumer<*>) : 
@@ -108,7 +108,7 @@ class CUSTOM(consumer: TagConsumer<*>) :
 }
 ```
 
-For example we know that it is applicable to `<div>` only so let's declare it
+We know that it is applicable to `<div>` only so let's declare it
 
 ```kotlin
 fun DIV.custom(block: CUSTOM.() -> Unit = {}) {
