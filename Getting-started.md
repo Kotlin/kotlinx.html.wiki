@@ -1,9 +1,32 @@
 # Gettings started with kotlinx.html
 
-- [Maven](#maven)
 - [Gradle](#gradle)
+- [Maven](#maven)
 - [NPM](#npm)
 - [Bintray](#bintray)
+
+# Gradle
+
+You have to add the [repository and dependencies](https://docs.gradle.org/3.0/userguide/artifact_dependencies_tutorial.html)
+
+```groovy
+repositories {
+    jcenter()
+}
+
+dependencies {
+    //Fill this in with the version of kotlinx in use in your project
+    def kotlinx_html_version = "your_version_here"
+
+    // include for server side
+    compile "org.jetbrains.kotlinx:kotlinx-html-jvm:${kotlinx_html_version}"
+	
+    // include for client-side
+    compile "org.jetbrains.kotlinx:kotlinx-html-js:${kotlinx_html_version}"
+
+    // note: most likely you don't need to include them both
+}
+```
 
 # Maven
 
@@ -72,29 +95,6 @@ If you are building web application with [war plugin](https://maven.apache.org/p
         </overlays>
     </configuration>
 </plugin>
-```
-
-# Gradle
-
-You have to add the [repository and dependencies](https://docs.gradle.org/3.0/userguide/artifact_dependencies_tutorial.html)
-
-```groovy
-repositories {
-    jcenter()
-}
-
-dependencies {
-    //Fill this in with the version of kotlinx in use in your project
-    def kotlinx_html_version = "your_version_here"
-
-    // include for server side
-    compile "org.jetbrains.kotlinx:kotlinx-html-jvm:${kotlinx_html_version}"
-	
-    // include for client-side
-    compile "org.jetbrains.kotlinx:kotlinx-html-js:${kotlinx_html_version}"
-
-    // note: most likely you don't need to include them both
-}
 ```
 
 # NPM
