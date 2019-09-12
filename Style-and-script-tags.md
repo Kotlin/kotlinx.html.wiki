@@ -11,3 +11,18 @@ script(type = ScriptType.textJavaScript) {
     }
 }
 ```
+
+```kotlin
+head {
+    style {
+        unsafe { 
+            raw("""
+                body {
+                    background-color: #272727;
+		    color: #ccc;
+	        }
+            """)
+        }
+    }
+}
+```
