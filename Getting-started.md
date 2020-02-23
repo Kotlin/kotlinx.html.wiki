@@ -19,10 +19,10 @@ dependencies {
     def kotlinx_html_version = "your_version_here"
 
     // include for server side
-    compile "org.jetbrains.kotlinx:kotlinx-html-jvm:${kotlinx_html_version}"
+    implementation("org.jetbrains.kotlinx:kotlinx-html-jvm:${kotlinx_html_version}")
 	
     // include for client-side
-    compile "org.jetbrains.kotlinx:kotlinx-html-js:${kotlinx_html_version}"
+    implementation("org.jetbrains.kotlinx:kotlinx-html-js:${kotlinx_html_version}")
 
     // note: most likely you don't need to include them both
 }
