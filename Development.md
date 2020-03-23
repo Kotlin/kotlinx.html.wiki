@@ -15,9 +15,9 @@ You can build all by maven by command line
 # If something is missing
 
 If some tag or attribute is missing then 
-- look at `generate/src/main/resources/html_5.xsd` 
+- look at `buildSrc/src/main/resources/html_5.xsd` 
 - modify it accordingly 
-- in module *generate* run `kotlinx.html.generate.MainKt`
-- run tests via `./mvnw clean test`
+- In the Gradle task view, go to *source-generation* and execute the *generate* task
+- In the Gradle task view, go to *verification* and execute the *allTests* task
 
 See commit [Add figcaption element](https://github.com/Kotlin/kotlinx.html/commit/1a1f25285792081c1601f0fdddff2915ab95cd41) for an example
