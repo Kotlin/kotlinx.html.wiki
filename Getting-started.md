@@ -3,7 +3,6 @@
 - [Gradle](#gradle)
 - [Maven](#maven)
 - [NPM](#npm)
-- [Bintray](#bintray)
 
 # Gradle
 
@@ -11,7 +10,7 @@ You have to add the [repository and dependencies](https://docs.gradle.org/3.0/us
 
 ```groovy
 repositories {
-    jcenter()
+    maven { url "https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven" }
 }
 
 dependencies {
@@ -30,13 +29,13 @@ dependencies {
 
 # Maven
 
-To get it working with [maven](https://maven.apache.org/) you need to add [JCenter repository](https://bintray.com/bintray/jcenter)
+To get it working with [maven](https://maven.apache.org/) you need to add [Public space repository](https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven)
 
 ```xml
 <repository>
-    <id>jcenter</id>
-    <name>jcenter</name>
-    <url>https://jcenter.bintray.com</url>
+    <id>kotlinx-html</id>
+    <name>kotlinx-html</name>
+    <url>https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven</url>
 </repository>
 ```
 
@@ -104,11 +103,3 @@ npm install kotlinx-html
 ```
 
 see https://www.npmjs.com/package/kotlinx-html
-
-# Bintray
-
-You can always download jars directly from bintray:
-
-[![bintray](https://api.bintray.com/packages/kotlin/kotlinx.html/kotlinx.html/images/download.svg)](https://bintray.com/kotlin/kotlinx.html/kotlinx.html/_latestVersion)
-
-see Downloads section or discover artifacts in "Files" tab.
