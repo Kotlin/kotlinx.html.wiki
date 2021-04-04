@@ -36,7 +36,7 @@ val text = buildString {
             a("http://kotlinlang.org") { +"link" }
         }
     }
-    appendln()
+    appendLine()
 }
 ```
 
