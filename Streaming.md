@@ -30,7 +30,7 @@ As `StringBuilder` is Appendable too you can use appendHTML inside StringBuilder
 
 ```kotlin
 val text = buildString {
-    appendln("<!DOCTYPE html>")
+    appendLine("<!DOCTYPE html>")
     appendHTML().html {
         body {
             a("http://kotlinlang.org") { +"link" }
