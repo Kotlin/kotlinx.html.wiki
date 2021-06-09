@@ -8,6 +8,7 @@
 
 You have to add the [repository and dependencies](https://docs.gradle.org/3.0/userguide/artifact_dependencies_tutorial.html)
 
+### Groovy
 ```groovy
 repositories {
     maven { url "https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven" }
@@ -17,13 +18,36 @@ dependencies {
     //Fill this in with the version of kotlinx in use in your project
     def kotlinx_html_version = "your_version_here"
 
-    // include for server side
+    // include for JVM target
     implementation("org.jetbrains.kotlinx:kotlinx-html-jvm:${kotlinx_html_version}")
 	
-    // include for client-side
+    // include for JS target
     implementation("org.jetbrains.kotlinx:kotlinx-html-js:${kotlinx_html_version}")
 
-    // note: most likely you don't need to include them both
+    // include for Common module
+    implementation("org.jetbrains.kotlinx:kotlinx-html:${kotlinx_html_version}")
+}
+```
+
+### Kotlin DSL
+
+```kotlin
+repositories {
+    maven { url = uri("https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven") }
+}
+
+dependencies {
+    //Fill this in with the version of kotlinx in use in your project
+    val kotlinxHtmlVersion = "your_version_here"
+
+    // include for JVM target
+    implementation("org.jetbrains.kotlinx:kotlinx-html-jvm:$kotlinxHtmlVersion")
+
+    // include for JS target
+    implementation("org.jetbrains.kotlinx:kotlinx-html-js:$kotlinxHtmlVersion")
+
+    // include for Common module
+    implementation("org.jetbrains.kotlinx:kotlinx-html:$kotlinxHtmlVersion")
 }
 ```
 
