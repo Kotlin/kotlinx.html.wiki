@@ -18,7 +18,7 @@ a(target = ATarget.blank) { + "...." }
 
 ## Tags with type shortcuts
 
-Sometimes an attribute denotes a tag type. For example input field could looks like `input(type = InputType.text, name = "myField")`. Unfortunately this may look boring if there are a lot of input fields in a form. Consider:
+Sometimes an attribute denotes a tag type. For example an input field could look like `input(type = InputType.text, name = "myField")`. Unfortunately this may look boring if there are a lot of input fields in a form. Consider:
 
 ```kotlin
 form(action = "/form", encType = FormEncType.multipartFormData, 
