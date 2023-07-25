@@ -6,14 +6,8 @@
 
 # Gradle
 
-You have to add the [repository and dependencies](https://docs.gradle.org/3.0/userguide/artifact_dependencies_tutorial.html)
-
 ### Groovy
 ```groovy
-repositories {
-    maven { url "https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven" }
-}
-
 dependencies {
     //Fill this in with the version of kotlinx in use in your project
     def kotlinx_html_version = "your_version_here"
@@ -32,10 +26,6 @@ dependencies {
 ### Kotlin DSL
 
 ```kotlin
-repositories {
-    maven { url = uri("https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven") }
-}
-
 dependencies {
     //Fill this in with the version of kotlinx in use in your project
     val kotlinxHtmlVersion = "your_version_here"
@@ -52,16 +42,6 @@ dependencies {
 ```
 
 # Maven
-
-To get it working with [maven](https://maven.apache.org/) you need to add [Public space repository](https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven)
-
-```xml
-<repository>
-    <id>kotlinx-html</id>
-    <name>kotlinx-html</name>
-    <url>https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven</url>
-</repository>
-```
 
 For server-side development you can add the following dependency:
 
