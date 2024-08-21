@@ -26,3 +26,12 @@ head {
     }
 }
 ```
+
+
+### DSL Styling with [kotlinwind.css](https://github.com/allangomes/kotlinwind.css)
+
+```kotlin
+div {
+  style = kw.inline { font.xs.bold; background.red[I500] }
+}
+```
